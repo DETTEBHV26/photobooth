@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Photobooth SK Inanam II</title>
+  <meta name="description" content="Photobooth The Grand Cinematic Gala, SK Inanam II 2026">
+  <meta name="theme-color" content="#2a0840">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Photobooth">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="ikon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-tema="ungu">
+
+  <!-- SKRIN 1: LAMAN UTAMA -->
+  <main id="skrin-utama" class="skrin">
+    <header class="tajuk">
+      <p class="tajuk-kecil">SK Inanam II 2026</p>
+      <h1>The Grand<br>Cinematic Gala</h1>
+      <p class="reben">Movie Character Night</p>
+    </header>
+
+    <section>
+      <h2>Pilih warna</h2>
+      <div class="pilihan-warna" role="radiogroup" aria-label="Pilih warna">
+        <button type="button" class="warna" data-warna="ungu" role="radio"><span class="titik titik-ungu"></span>Ungu</button>
+        <button type="button" class="warna" data-warna="biru" role="radio"><span class="titik titik-biru"></span>Biru</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Pilih bingkai</h2>
+      <div class="pilihan-bingkai">
+        <button type="button" class="kad" data-bentuk="potret">
+          <span class="kad-gambar"><img id="contoh-potret" alt=""></span>
+          <span class="kad-nama">Potret</span>
+        </button>
+        <button type="button" class="kad" data-bentuk="landskap">
+          <span class="kad-gambar"><img id="contoh-landskap" alt=""></span>
+          <span class="kad-nama">Landskap</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="bawah">
+      <button type="button" id="butang-pasang" class="butang kedua" hidden>Pasang Aplikasi</button>
+      <p id="bantuan-pasang" class="nota kotak" hidden></p>
+      <p id="petua-iphone" class="nota kotak" hidden>
+        <strong>Pasang di iPhone:</strong> buka pautan ini dalam Safari, tekan butang <strong>Kongsi</strong>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon-kongsi"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        kemudian pilih <strong>“Add to Home Screen”</strong> (Tambah ke Skrin Utama).
+      </p>
+      <p class="status status-baris" id="status-utama" aria-live="polite" hidden></p>
+      <p class="nota">Setiap gambar disimpan secara automatik ke album Google Drive majlis.</p>
+      <p class="nota" id="status-luar-talian" hidden>✓ Sedia digunakan tanpa internet</p>
+    </section>
+  </main>
+
+  <!-- SKRIN 2: KAMERA -->
+  <main id="skrin-kamera" class="skrin" hidden>
+    <div class="bar-atas">
+      <button type="button" id="kamera-kembali" class="butang kecil">‹ Kembali</button>
+      <span id="nama-bingkai"></span>
+    </div>
+
+    <div class="pentas">
+      <canvas id="kanvas" aria-label="Pratonton kamera dengan bingkai"></canvas>
+      <div id="kira" class="kira" aria-live="assertive" hidden></div>
+      <div id="mesej-kamera" class="mesej" hidden>
+        <p id="mesej-teks"></p>
+        <button type="button" id="cuba-lagi" class="butang" hidden>Cuba Lagi</button>
+      </div>
+    </div>
+
+    <div class="kawalan">
+      <p id="petua-pusing" class="nota" hidden>Pusingkan telefon ke sisi untuk gambar yang lebih luas.</p>
+      <label class="zum">
+        <span>Zum</span>
+        <input type="range" id="zum" min="-100" max="100" step="1" value="0" aria-label="Zum">
+      </label>
+      <div class="zum-label"><span>Seluruh gambar</span><span>Penuh</span><span>Dekat</span></div>
+      <div class="butang-kamera">
+        <button type="button" id="butang-galeri" class="butang kedua">Galeri</button>
+        <button type="button" id="butang-ambil" class="pengatup" aria-label="Ambil gambar" disabled><span></span></button>
+        <button type="button" id="butang-tukar" class="butang kedua">Tukar Kamera</button>
+        <button type="button" id="butang-guna" class="butang" hidden>Guna Gambar Ini</button>
+        <button type="button" id="butang-ke-kamera" class="butang kedua" hidden>Kamera</button>
+      </div>
+      <input type="file" id="fail-galeri" accept="image/*" hidden>
+    </div>
+  </main>
+
+  <!-- SKRIN 3: HASIL -->
+  <main id="skrin-hasil" class="skrin" hidden>
+    <div class="bar-atas">
+      <button type="button" id="hasil-utama" class="butang kecil">‹ Laman Utama</button>
+      <span>Gambar anda</span>
+    </div>
+    <div class="pentas">
+      <img id="gambar-hasil" alt="Gambar anda dengan bingkai">
+    </div>
+    <div class="kawalan">
+      <p class="status" id="status-hasil" aria-live="polite"></p>
+      <div class="butang-hasil">
+        <button type="button" id="butang-simpan" class="butang">Muat Turun</button>
+        <button type="button" id="butang-semula" class="butang kedua">Ambil Semula</button>
+      </div>
+      <p id="petua-simpan" class="nota" hidden>Tekan “Simpan ke Foto”, kemudian pilih <strong>“Save Image”</strong> (Simpan Imej). Anda juga boleh tekan lama pada gambar.</p>
+    </div>
+  </main>
+
+  <div id="kilat" aria-hidden="true"></div>
+  <video id="video" playsinline muted autoplay aria-hidden="true"></video>
+
+  <script src="config.js"></script>
+  <script src="upload.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
